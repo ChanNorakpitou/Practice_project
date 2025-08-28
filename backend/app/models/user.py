@@ -1,5 +1,6 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, Text, DateTime, func
+from sqlalchemy import Column, Integer, String, Text, DateTime
 from database import Base
+from typing import Optional
 
 class User(Base):
     __tablename__ = "users"
@@ -7,12 +8,7 @@ class User(Base):
     username = Column(String(50), nullable = False, Index = True)
     email = Column(String(50), nullable = False, Index = True)
     password = Column(String(255), nullable = False)
+    locked_until = Optional[DateTime]
 
-class Blog_post(Base):
-    __tablename__ = "Blog"
-    id = Column(Integer(20), Index = True)
-    title = Column(String(200), nullable = False, Index = True)
-    body = Column(Text, nullable = True)
-    created_at = Column(DateTime)
 
 
